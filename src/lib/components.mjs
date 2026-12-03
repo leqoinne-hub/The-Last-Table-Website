@@ -129,22 +129,22 @@ export function bookButton(ctx, label = `Reserve on ${ctx.site.reservations.prov
 }
 
 // The coming-soon hero on Home and the holding page: the countdown and opening line when the date is
-// announced (launch.showDate), otherwise just "Coming soon"; the booking button once reservations are
+// announced (launch.showDate), otherwise "Opening soon" or "Open now"; the booking button once reservations are
 // open; the waitlist signup either way.
 export function comingSoon(ctx) {
   const { reservations, launch } = ctx.site;
   // Before launch the bar menu has its own page; after, it's the Menus page's Bar tab.
   const book = html`<div class="hero__book">
-      ${reservations.url || launch.nowOpen ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
+      ${reservations.url || reservations.promote ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
       <div class="btn-row btn-row--center">${bookButton(ctx)}<a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a></div>
     </div>`;
   const waitlist = newsletterForm(ctx, 'hero', { list: 'waitlist', done: "You're on the waitlist. First word comes to you." });
   if (launch.nowOpen || !launch.showDate) {
-    return html`<p class="hero__soon-title">${launch.nowOpen ? 'Open now' : 'Coming soon'}</p>
+    return html`<p class="hero__soon-title">${launch.nowOpen ? 'Open now' : 'Opening soon'}</p>
     ${book}
     ${waitlist}`;
   }
-  return html`<p class="hero__soon-kicker">Coming soon</p>
+  return html`<p class="hero__soon-kicker">Opening soon</p>
     <div class="countdown" role="timer" aria-label="Countdown to opening" data-countdown>
       ${[['d', 'Days'], ['h', 'Hours'], ['m', 'Minutes'], ['s', 'Seconds']].map(([u, l]) => html`<div class="countdown__cell"><span class="countdown__num" data-unit="${u}">00</span><span class="countdown__label">${l}</span></div>`)}
     </div>
