@@ -9,7 +9,7 @@ export default {
   file: 'waitlist.html',
   path: 'waitlist',
   title: 'Join the Waitlist · The Last Table · Supper Club · Chicago',
-  description: `Join the waitlist for The Last Table, a supper club ${site.launch.nowOpen ? 'now open at' : site.launch.showDate ? `opening ${site.launch.date} at` : 'coming soon to'} State & Erie, Chicago. ${site.launch.nowOpen ? 'First word on special nights, new menus and the late set.' : 'First word on opening night, reservations and the menus.'}`,
+  description: `Join the waitlist for The Last Table, a supper club ${site.launch.nowOpen ? 'now open at' : site.launch.showDate ? `opening ${site.launch.date} at` : 'opening soon at'} State & Erie, Chicago. ${site.launch.nowOpen ? 'First word on special nights, new menus and the late set.' : 'First word on opening night, reservations and the menus.'}`,
   render(ctx) {
     const endpoint = site.forms.newsletter;
     return html`
