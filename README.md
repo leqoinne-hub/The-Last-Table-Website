@@ -8,6 +8,8 @@ This repository holds three things, all fed by the same content:
 2. **The Squarespace kit** in `squarespace/`: paste-in code for a Squarespace 7.1 build, including pre-rendered menus generated from the same data.
 3. **The design handoff** in `design/handoff/`: the original prototype, spec and logo package, kept unchanged for reference.
 
+**New to the team?** Read [docs/The-Last-Table-Website-Guide.pdf](docs/The-Last-Table-Website-Guide.pdf), a plain-English guide to requesting changes on GitHub. To ask for a change, open an issue and choose **Website change request**.
+
 ## Preview it
 
 You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install.
