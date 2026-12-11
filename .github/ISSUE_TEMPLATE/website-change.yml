@@ -1,0 +1,48 @@
+name: Website change request
+description: Ask for a change to thelasttablechicago.com, like a menu item, price, hours, photo or wording.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One change per request, please. Paste the exact words you want on the site. Never put passwords or guest details here: this repository is public.
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      options:
+        - Home (the opening soon page)
+        - Waitlist
+        - Bar menu
+        - Dinner menu
+        - Brunch menu
+        - Hours & contact
+        - Private dining
+        - Live music
+        - Our story
+        - FAQ
+        - Careers
+        - Gift cards
+        - Press
+        - Other or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Show old → new. For a menu item, give the section, the name, the description exactly as it should read, and the price.
+      placeholder: |
+        Bar menu → House Cocktails → The Last Table Martini
+        Price: 22 → 24
+    validations:
+      required: true
+  - type: input
+    id: needed-by
+    attributes:
+      label: Needed by
+      placeholder: e.g. Friday, before service
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Drag photos, PDFs or screenshots into this box.
