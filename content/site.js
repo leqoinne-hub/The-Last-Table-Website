@@ -59,7 +59,7 @@ export const site = {
     provider: 'OpenTable',
     promote: true, // "Book your reservations at OpenTable." on the home page, even before `url` is set
     url: null,
-    widgetHtml: null, // optional: OpenTable's booking-widget code, shown on the Reservations page instead of the button
+    widgetHtml: `<script type='text/javascript' src='https://www.opentable.com/widget/reservation/loader?rid=1563961&type=standard&theme=standard&color=2&dark=true&iframe=true&domain=com&lang=en-US&newtab=true&ot_source=Restaurant%20website&ot_campaign=Website%20Reservations&logo_pid=99616294&background_pid=99616355&cfe=true'></script>`, // optional: OpenTable's booking-widget code, shown on the Reservations page instead of the button
   },
   toast: { giftCardUrl: null }, // the Toast gift-card page; both gift-card buttons use it
 
