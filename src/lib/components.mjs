@@ -135,7 +135,7 @@ export function comingSoon(ctx) {
   const { reservations, launch } = ctx.site;
   // Before launch the bar menu has its own page; after, it's the Menus page's Bar tab.
   const book = html`<div class="hero__book">
-        ${reservations.widgetHtml ? html`<div class="booking booking--live">${raw(reservations.widgetHtml)}</div>` : reservations.url || reservations.promote ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
+        ${reservations.widgetHtml ? html`<div class="hero__widget">${raw(reservations.widgetHtml)}</div>` : reservations.url || reservations.promote ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
       <div class="btn-row btn-row--center">${reservations.widgetHtml ? '' : bookButton(ctx)}<a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a></div>
     </div>`;
   const waitlist = newsletterForm(ctx, 'hero', { list: 'waitlist', done: "You're on the waitlist. First word comes to you." });
