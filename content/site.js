@@ -36,7 +36,7 @@ export const site = {
   // `time` are how it reads on the site. Change all three together.
   // showDate: false keeps the date off the site entirely: no countdown, no date, just "Opening soon".
   // nowOpen: true turns "Opening soon" into "Open now" (and overrides showDate).
-  launch: { mode: 'auto', openAt: '2026-12-03T16:00:00-06:00', date: 'December 3', time: '4 PM', showDate: false, nowOpen: false, holding: true },
+  launch: { mode: 'auto', openAt: '2026-12-03T16:00:00-06:00', date: 'December 3', time: '4 PM', showDate: false, nowOpen: true, holding: true },
   flicker: true,
 
   // Hours, as shown on the site. `schema` feeds the Google structured data.
