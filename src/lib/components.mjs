@@ -123,9 +123,9 @@ export function newsletterForm(ctx, variant, { list = 'list', done } = {}) {
   </form>`;
 }
 
-// "Reserve on OpenTable", once content/site.js → reservations.url is set.
+// "Reserve on OpenTable", once content/site.js → reservations.url is set. Opens OpenTable in a new tab.
 export function bookButton(ctx, label = `Reserve on ${ctx.site.reservations.provider}`) {
-  return ctx.site.reservations.url ? html`<a class="btn btn--fill" href="${ctx.site.reservations.url}">${label}</a>` : '';
+  return ctx.site.reservations.url ? html`<a class="btn btn--fill" href="${ctx.site.reservations.url}" target="_blank" rel="noopener">${label}</a>` : '';
 }
 
 // The coming-soon hero on Home and the holding page: the countdown and opening line when the date is
@@ -133,10 +133,13 @@ export function bookButton(ctx, label = `Reserve on ${ctx.site.reservations.prov
 // open; the waitlist signup either way.
 export function comingSoon(ctx) {
   const { reservations, launch } = ctx.site;
-  // Before launch the bar menu has its own page; after, it's the Menus page's Bar tab.
+  // The gold booking button sits right under the headline; OpenTable's own widget is kept for the
+  // Reservations page. Before launch the bar menu has its own page; after, it's the Menus page's Bar tab.
   const book = html`<div class="hero__book">
-        ${reservations.widgetHtml ? html`<div class="hero__widget">${raw(reservations.widgetHtml)}</div>` : reservations.url || reservations.promote ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
-      <div class="btn-row btn-row--center">${reservations.widgetHtml ? '' : bookButton(ctx)}<a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a></div>
+      ${!reservations.url && reservations.promote ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
+      ${bookButton(ctx, 'Book your reservations')}
+      ${reservations.url ? html`<p class="hero__book-note">Reservations through ${reservations.provider}</p>` : ''}
+      <a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a>
     </div>`;
   const waitlist = newsletterForm(ctx, 'hero', { list: 'waitlist', done: "You're on the waitlist. First word comes to you." });
   if (launch.nowOpen || !launch.showDate) {

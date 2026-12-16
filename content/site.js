@@ -58,8 +58,9 @@ export const site = {
   reservations: {
     provider: 'OpenTable',
     promote: true, // "Book your reservations at OpenTable." on the home page, even before `url` is set
-    url: null,
-    widgetHtml: `<script type='text/javascript' src='https://www.opentable.com/widget/reservation/loader?rid=1563961&type=button&theme=standard&color=2&dark=true&iframe=true&domain=com&lang=en-US&newtab=true&ot_source=Restaurant%20website&ot_campaign=Website%20Reservations&logo_pid=99616294&background_pid=99616355&cfe=true'></script>`, // optional: OpenTable's booking-widget code, shown on the Reservations page instead of the button
+    // The Last Table's booking page on OpenTable (restaurant 1563961). Every booking button links here.
+    url: 'https://www.opentable.com/restref/client/?rid=1563961&restref=1563961&lang=en-US&ot_source=Restaurant%20website&ot_campaign=Website%20Reservations',
+    widgetHtml: `<script type='text/javascript' src='https://www.opentable.com/widget/reservation/loader?rid=1563961&type=button&theme=standard&color=2&dark=true&iframe=true&domain=com&lang=en-US&newtab=true&ot_source=Restaurant%20website&ot_campaign=Website%20Reservations&logo_pid=99616294&background_pid=99616355&cfe=true'></script>`, // OpenTable's booking widget, shown on the full Reservations page after launch. The home page uses the gold button instead.
   },
   toast: { giftCardUrl: null }, // the Toast gift-card page; both gift-card buttons use it
 
