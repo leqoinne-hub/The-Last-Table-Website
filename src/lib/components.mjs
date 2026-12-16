@@ -128,6 +128,16 @@ export function bookButton(ctx, label = `Reserve on ${ctx.site.reservations.prov
   return ctx.site.reservations.url ? html`<a class="btn btn--fill" href="${ctx.site.reservations.url}" target="_blank" rel="noopener">${label}</a>` : '';
 }
 
+// This week's soft-opening hours (content/soft-open.js), shown on Home and the menu page while it's on.
+export function softOpenHours(ctx) {
+  const so = ctx.softOpen;
+  if (!so?.on) return '';
+  return html`<div class="open-hours">
+      <p class="open-hours__label">Soft opening hours<span class="open-hours__dates"><span class="open-hours__sep"> · </span>${so.dates}</span></p>
+      ${so.hours.map((h) => html`<p class="open-hours__row"><span>${h.days}</span><span>${h.time}</span></p>`)}
+    </div>`;
+}
+
 // The coming-soon hero on Home and the holding page: the countdown and opening line when the date is
 // announced (launch.showDate), otherwise "Opening soon" or "Open now"; the booking button once reservations are
 // open; the waitlist signup either way.
@@ -139,7 +149,10 @@ export function comingSoon(ctx) {
       ${!reservations.url && reservations.promote ? html`<p class="hero__soon-line">Book your reservations at ${reservations.provider}.</p>` : ''}
       ${bookButton(ctx, 'Book your reservations')}
       ${reservations.url ? html`<p class="hero__book-note">Reservations through ${reservations.provider}</p>` : ''}
-      <a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a>
+      ${softOpenHours(ctx)}
+      ${ctx.softOpen?.on
+        ? html`<a class="btn btn--ghost" href="menu">See the menu</a>`
+        : html`<a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a>`}
     </div>`;
   const waitlist = newsletterForm(ctx, 'hero', { list: 'waitlist', done: "You're on the waitlist. First word comes to you." });
   if (launch.nowOpen || !launch.showDate) {
@@ -250,7 +263,7 @@ function holdingFooter(ctx) {
     <div class="site-footer__rule"><span></span>${bulb(40, site.flicker)}</div>
     <div class="site-footer__legal">
       <span>${site.address.street} · ${site.address.city}</span>
-      <span class="site-footer__legal-links"><a href="${href('waitlist')}"${ctx.page === 'waitlist' ? raw(' aria-current="page"') : ''}>Waitlist</a><a href="bar-menu"${ctx.page === 'bar-menu' ? raw(' aria-current="page"') : ''}>Bar menu</a><a href="${mailHref(ctx)}">${site.email}</a><a href="${mailHref(ctx, 'Private events', site.eventsEmail)}">Private events</a><a href="${site.instagram.url}">Instagram</a></span>
+      <span class="site-footer__legal-links"><a href="${href('waitlist')}"${ctx.page === 'waitlist' ? raw(' aria-current="page"') : ''}>Waitlist</a>${ctx.softOpen?.on ? html`<a href="menu"${ctx.page === 'menu' ? raw(' aria-current="page"') : ''}>Menu</a>` : html`<a href="bar-menu"${ctx.page === 'bar-menu' ? raw(' aria-current="page"') : ''}>Bar menu</a>`}<a href="${mailHref(ctx)}">${site.email}</a><a href="${mailHref(ctx, 'Private events', site.eventsEmail)}">Private events</a><a href="${site.instagram.url}">Instagram</a></span>
       <span>© ${ctx.year} The Last Table · ${site.owner}</span>
     </div>
   </div>

@@ -25,7 +25,7 @@ export function menuGroups(pages, tab) {
   }];
 }
 
-function section(s, level) {
+export function menuSection(s, level) {
   const H = raw(`h${level}`);
   return html`<section class="tlt-section">
     ${s.head ? html`<div class="tlt-section-head"><${H} class="tlt-section-title">${s.head}</${H}><span class="tlt-section-rule" aria-hidden="true"></span></div>` : ''}
@@ -44,7 +44,7 @@ export function menuPanel(pages, tab, { selected, standalone = false }) {
   <h2 class="tlt-panel-title">${t.label}</h2>
   ${menuGroups(pages, tab).map((g) => html`<div class="tlt-group">
     ${g.kicker || g.title ? html`<div class="tlt-group-head">${g.kicker ? html`<p class="tlt-group-kicker">${g.kicker}</p>` : ''}${g.title ? html`<h3 class="tlt-group-title">${g.title}</h3>` : ''}</div>` : ''}
-    <div class="tlt-sections">${g.sections.map((s) => section(s, g.title ? 4 : 3))}</div>
+    <div class="tlt-sections">${g.sections.map((s) => menuSection(s, g.title ? 4 : 3))}</div>
   </div>`)}
 </div>`;
 }
