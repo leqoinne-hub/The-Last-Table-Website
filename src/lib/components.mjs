@@ -270,6 +270,22 @@ function holdingFooter(ctx) {
 </footer>`;
 }
 
+// The opening curtain on the home page (content/site.js → curtain): green velvet with the monogram,
+// which parts to show the page. Plays once per visit (per browser tab), skips on a tap or key, and never
+// shows without JavaScript or for visitors who ask for reduced motion. The head script below decides
+// before the first paint, so the page never flashes first; site.js marks the visit and tidies up.
+const CURTAIN_HEAD = "(function(c){try{if(sessionStorage.getItem('tlt-curtain')||matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}c.classList.add('curtain-on')})(document.documentElement);";
+
+function curtain() {
+  return `<div class="curtain" data-curtain aria-hidden="true">
+  <div class="curtain__panel curtain__panel--left"></div>
+  <div class="curtain__panel curtain__panel--right"></div>
+  <div class="curtain__valance"></div>
+  <img class="curtain__crest" src="assets/vector/monogram/tlt-monogram-tLT-forest-ring.svg" alt="" width="512" height="512">
+</div>
+`;
+}
+
 export function layout(ctx, page, body) {
   const { site } = ctx;
   const url = `${ctx.siteUrl}/${pagePath(page)}`;
@@ -284,6 +300,7 @@ export function layout(ctx, page, body) {
     forms: site.forms,
   };
   const ga = site.googleAnalyticsId;
+  const withCurtain = site.curtain && page.id === 'home';
   return `<!doctype html>
 <html lang="en" data-launch-mode="${ctx.launchMode}"${openAt ? ` data-open-at="${openAt}"` : ''} data-launch="${ctx.launchDefault}">
 <head>
@@ -311,14 +328,14 @@ ${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=${ctx.assetVersion.css}">
 <script>${ctx.headScript}</script>
-<script type="application/json" id="tlt-config">${JSON.stringify(config).replace(/</g, '\\u003c')}</script>
+${withCurtain ? `<script>${CURTAIN_HEAD}</script>\n` : ''}<script type="application/json" id="tlt-config">${JSON.stringify(config).replace(/</g, '\\u003c')}</script>
 <script src="assets/js/site.js?v=${ctx.assetVersion.js}" defer></script>
 ${site.inkind ? '<script src="https://inkindscript.com/inkind.js" async></script>\n' : ''}${ctx.restaurantJsonLd}${page.jsonld ? `\n${page.jsonld}` : ''}${ga ? `
 <script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');</script>` : ''}
 </head>
 <body>
-${page.holding ? '' : header(ctx)}
+${withCurtain ? curtain() : ''}${page.holding ? '' : header(ctx)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
