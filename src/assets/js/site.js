@@ -36,6 +36,7 @@
       if (e.target !== curtain || e.animationName !== 'curtain-out') return; // not the stage light's fade (::before)
       root.classList.remove('curtain-on');
       document.removeEventListener('keydown', skip);
+      document.dispatchEvent(new Event('tlt:curtain-done')); // the inKind popup may show now
     });
   }
 

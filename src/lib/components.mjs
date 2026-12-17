@@ -276,6 +276,11 @@ function holdingFooter(ctx) {
 // before the first paint, so the page never flashes first; site.js marks the visit and tidies up.
 const CURTAIN_HEAD = "(function(c){try{if(sessionStorage.getItem('tlt-curtain')||matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}c.classList.add('curtain-on')})(document.documentElement);";
 
+// On the home page the inKind popup waits for the curtain, so it doesn't slide up over it: it loads when
+// site.js announces the curtain has gone (tlt:curtain-done), or after 6 seconds whatever happens.
+// With no curtain this visit, it loads straight away as on every other page.
+const INKIND_AFTER_CURTAIN = "(function(d){var done=0;function go(){if(done)return;done=1;var s=d.createElement('script');s.src='https://inkindscript.com/inkind.js';s.async=true;d.head.appendChild(s)}if(d.documentElement.classList.contains('curtain-on')){d.addEventListener('tlt:curtain-done',go);setTimeout(go,6000)}else go()})(document);";
+
 function curtain() {
   return `<div class="curtain" data-curtain aria-hidden="true">
   <div class="curtain__panel curtain__panel--left"></div>
@@ -330,7 +335,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon
 <script>${ctx.headScript}</script>
 ${withCurtain ? `<script>${CURTAIN_HEAD}</script>\n` : ''}<script type="application/json" id="tlt-config">${JSON.stringify(config).replace(/</g, '\\u003c')}</script>
 <script src="assets/js/site.js?v=${ctx.assetVersion.js}" defer></script>
-${site.inkind ? '<script src="https://inkindscript.com/inkind.js" async></script>\n' : ''}${ctx.restaurantJsonLd}${page.jsonld ? `\n${page.jsonld}` : ''}${ga ? `
+${site.inkind ? (withCurtain ? `<script>${INKIND_AFTER_CURTAIN}</script>\n` : '<script src="https://inkindscript.com/inkind.js" async></script>\n') : ''}${ctx.restaurantJsonLd}${page.jsonld ? `\n${page.jsonld}` : ''}${ga ? `
 <script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');</script>` : ''}
 </head>
