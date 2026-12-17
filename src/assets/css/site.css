@@ -347,6 +347,93 @@ html[data-launch="coming-soon"] .only-open { display: none !important; }
   * { transition-duration: 0.01ms !important; }
 }
 
+/* ---------- Opening curtain (home page, once per visit) ---------- */
+/* Green velvet in the house forest: deep folds, a soft sheen on each crest, stage shadow top and bottom,
+   a fine pile grain, a fringed valance and the monogram at the seam. About three seconds in all:
+   the crest shows, fades, the drapes gather to the sides as they lift, then the curtain is gone. */
+
+.curtain { display: none; }
+.curtain-on .curtain {
+  --fold: clamp(30px, 4.4vw, 68px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; cursor: pointer;
+  background: transparent;
+  animation: curtain-out 0.6s ease 2.75s forwards;
+}
+.curtain.curtain--skip { animation: curtain-out 0.35s ease forwards; }
+
+.curtain__panel {
+  position: absolute; top: 0; bottom: 0; width: 50.6%;
+  background:
+    var(--grain),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.7) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0, rgba(0, 0, 0, 0) calc(var(--fold) * 0.9), rgba(0, 0, 0, 0.22) calc(var(--fold) * 1.7)),
+    repeating-linear-gradient(90deg, #04110B 0, #0C2A1C calc(var(--fold) * 0.16), #1E5039 calc(var(--fold) * 0.34), #3C7E5C calc(var(--fold) * 0.44), #255C42 calc(var(--fold) * 0.52), #113524 calc(var(--fold) * 0.74), #04110B var(--fold));
+  animation: 1.65s cubic-bezier(0.6, 0.02, 0.26, 1) 1.15s forwards;
+  will-change: transform, clip-path;
+}
+.curtain__panel--left { left: 0; transform-origin: 0 0; animation-name: curtain-left; }
+.curtain__panel--right { right: 0; transform-origin: 100% 0; animation-name: curtain-right; }
+/* The seam: each drape falls into shadow where they meet. */
+.curtain__panel::after { content: ''; position: absolute; inset: 0; }
+.curtain__panel--left::after { background: linear-gradient(90deg, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, 0.55)); }
+.curtain__panel--right::after { background: linear-gradient(270deg, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, 0.55)); }
+
+/* A warm stage light on the closed curtain. */
+.curtain::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 46% 52% at 50% 46%, rgba(255, 214, 150, 0.16), rgba(255, 214, 150, 0) 70%);
+  animation: curtain-fade 0.6s ease 1.05s forwards;
+}
+
+.curtain__valance {
+  position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: clamp(54px, 10vh, 110px);
+  background:
+    var(--grain),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.45)),
+    repeating-linear-gradient(90deg, #06170F 0, #1A4934 calc(var(--fold) * 0.22), #33724F calc(var(--fold) * 0.3), #154030 calc(var(--fold) * 0.42), #06170F calc(var(--fold) * 0.55));
+  border-bottom: 2px solid var(--brass);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  animation: curtain-lift 1.45s cubic-bezier(0.6, 0.02, 0.3, 1) 1.3s forwards;
+}
+/* Gold fringe under the valance. */
+.curtain__valance::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px;
+  background: repeating-linear-gradient(90deg, rgba(196, 164, 104, 0.95) 0 1.5px, rgba(168, 139, 85, 0) 1.5px 4.5px);
+  -webkit-mask: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.35));
+  mask: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.35));
+}
+
+.curtain__crest {
+  position: absolute; z-index: 3; left: 50%; top: 50%; width: clamp(96px, 13vw, 156px); height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.6));
+  opacity: 0;
+  animation: curtain-crest 1.3s ease 0.1s forwards;
+}
+
+@keyframes curtain-crest {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.94); }
+  35%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.03); }
+}
+/* Each drape gathers toward its side and sweeps up off the floor in a curve, as if tied back. */
+@keyframes curtain-left {
+  0% { transform: none; clip-path: polygon(0 0, 100% 0, 100% 34%, 100% 48%, 100% 61%, 100% 73%, 100% 84%, 100% 93%, 100% 100%, 0 100%); }
+  100% { transform: scaleX(0.13); clip-path: polygon(0 0, 100% 0, 100% 34%, 97% 48%, 89% 61%, 76% 73%, 57% 84%, 32% 93%, 0 100%, 0 100%); }
+}
+@keyframes curtain-right {
+  0% { transform: none; clip-path: polygon(100% 0, 0 0, 0 34%, 0 48%, 0 61%, 0 73%, 0 84%, 0 93%, 0 100%, 100% 100%); }
+  100% { transform: scaleX(0.13); clip-path: polygon(100% 0, 0 0, 0 34%, 3% 48%, 11% 61%, 24% 73%, 43% 84%, 68% 93%, 100% 100%, 100% 100%); }
+}
+@keyframes curtain-lift { to { transform: translateY(-115%); } }
+@keyframes curtain-fade { to { opacity: 0; } }
+@keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-on .curtain { display: none; }
+}
+
 /* ---------- Page header ---------- */
 
 .page-header { padding-top: var(--page-top); padding-bottom: 40px; border-bottom: 1px solid var(--rule); }

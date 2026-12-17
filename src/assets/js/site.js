@@ -23,6 +23,22 @@
   }
   var serviceDay = chicagoParts(new Date(Date.now() - 4 * 36e5));
 
+  // ---------- Opening curtain (home page) ----------
+  // The head script shows it (html.curtain-on); CSS runs the whole opening. Here: remember the visit,
+  // let a tap or key skip ahead, and take it away when it has finished.
+  var curtain = document.querySelector('[data-curtain]');
+  if (curtain && root.classList.contains('curtain-on')) {
+    try { sessionStorage.setItem('tlt-curtain', '1'); } catch (e) {}
+    var skip = function () { curtain.classList.add('curtain--skip'); document.removeEventListener('keydown', skip); };
+    curtain.addEventListener('click', skip);
+    document.addEventListener('keydown', skip);
+    curtain.addEventListener('animationend', function (e) {
+      if (e.target !== curtain || e.animationName !== 'curtain-out') return; // not the stage light's fade (::before)
+      root.classList.remove('curtain-on');
+      document.removeEventListener('keydown', skip);
+    });
+  }
+
   // ---------- Tonight's hours ----------
   if (config.tonight && serviceDay.dow > -1) {
     document.querySelectorAll('[data-tonight]').forEach(function (el) { el.textContent = config.tonight[serviceDay.dow]; });
