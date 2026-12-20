@@ -23,6 +23,12 @@
   }
   var serviceDay = chicagoParts(new Date(Date.now() - 4 * 36e5));
 
+  // ---------- Dated hours ----------
+  // Soft-opening hours carry their last date; once that night is over they hide themselves.
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    if (el.getAttribute('data-until') && serviceDay.ymd > el.getAttribute('data-until')) el.hidden = true;
+  });
+
   // ---------- Opening curtain (home page) ----------
   // The head script shows it (html.curtain-on); CSS runs the whole opening. Here: remember the visit,
   // let a tap or key skip ahead, and take it away when it has finished.

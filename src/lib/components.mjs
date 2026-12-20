@@ -136,8 +136,8 @@ export function barMenuHref(ctx) {
 
 export function softOpenHours(ctx) {
   const so = ctx.softOpen;
-  if (!so?.on) return '';
-  return html`<div class="open-hours">
+  if (!so?.on || !so.showHours) return '';
+  return html`<div class="open-hours" data-until="${so.hoursUntil}">
       <p class="open-hours__label">Soft opening hours<span class="open-hours__dates"><span class="open-hours__sep"> · </span>${so.dates}</span></p>
       ${so.hours.map((h) => html`<p class="open-hours__row"><span>${h.days}</span><span>${h.time}</span></p>`)}
     </div>`;

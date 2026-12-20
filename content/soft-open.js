@@ -2,6 +2,7 @@
 // While `on` is true, Home shows these hours under the booking button, its menu button and the footer
 // point to /menu, and Google gets these dated hours instead of the regular schedule in site.js.
 // Swap the hours and menu here each week; set `on` to false when the full menu and hours take over.
+// The hours hide themselves on the site once their last date has passed, until new ones are added.
 const I = (name, desc) => ({ name, desc: desc || '', price: '' });
 const S = (head, items, note) => ({ head, items, note: note || '' });
 
