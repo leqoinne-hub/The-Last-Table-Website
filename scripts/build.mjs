@@ -144,9 +144,17 @@ if (legalDraft) todo('Have counsel review the draft Privacy and Terms pages (src
 
 // ---------- pages ----------
 
+// Soft-opening hours show only through their last date (Chicago, where the night runs until 4 AM), so
+// last week's hours never linger: the build leaves them out once they've passed, and site.js hides them
+// in the browser if the site isn't rebuilt in time. Google's dated hours are unaffected.
+const chicagoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(Date.now() - 4 * 36e5));
+const hoursUntil = softOpen.hours.flatMap((h) => h.dates).sort().at(-1) || '';
+const softOpenNow = { ...softOpen, hoursUntil, showHours: softOpen.on && hoursUntil >= chicagoToday };
+if (softOpen.on && !softOpenNow.showHours) todo(`Soft-opening hours in content/soft-open.js ended ${hoursUntil || '(none set)'}; add this week's to show them again`);
+
 const openAt = Date.parse(site.launch.openAt);
 const base = {
-  site, siteUrl, holding, softOpen, menuPages, events: eventsSample ? [] : events, faq, roles, photos, photoFiles, downloads, todo,
+  site, siteUrl, holding, softOpen: softOpenNow, menuPages, events: eventsSample ? [] : events, faq, roles, photos, photoFiles, downloads, todo,
   year: new Date().getFullYear(),
   primarySvg: join(ASSETS, 'vector', 'primary', 'tlt-primary-linen-transparent.svg'),
   // The holding page is always the coming-soon state; ?launch=open has nothing to show there.

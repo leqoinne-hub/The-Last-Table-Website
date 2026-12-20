@@ -25,7 +25,7 @@ export default {
   file: 'menu.html',
   path: 'menu',
   title: 'This Week’s Menu · The Last Table · Supper Club · Chicago',
-  description: `The soft-opening menu at The Last Table, State & Erie, Chicago: cocktails, supper-club classics and a short kitchen menu. Open ${softOpen.hours.map((h) => `${h.days} ${h.time}`).join(', ')}.`,
+  description: 'The soft-opening menu at The Last Table, State & Erie, Chicago: cocktails, supper-club classics and a short kitchen menu.',
   render(ctx) {
     return html`
 <section class="ground-ink">
