@@ -462,7 +462,9 @@ html[data-launch="coming-soon"] .only-open { display: none !important; }
 .soft-open-head .open-hours { margin: 0; flex: 1 1 320px; }
 .soft-open-head .open-hours__label { text-align: left; }
 .soft-open-head__book { flex: 0 1 320px; }
+.soft-open-head__book { display: grid; gap: 12px; }
 .soft-open-head__book .btn { width: 100%; }
+.soft-open-more { margin: 20px 0 0; }
 .tlt-group-title.tlt-group-title--lg { font-size: clamp(28px, 3.4vw, 40px); }
 .tlt-col { display: grid; gap: 48px; align-content: start; }
 .open-hours__dates { white-space: nowrap; }

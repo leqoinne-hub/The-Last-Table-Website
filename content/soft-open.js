@@ -17,6 +17,7 @@ export const softOpen = {
   menu: [
     {
       kicker: 'The bar',
+      more: 'See the full bar menu: wine, beer, spirits and after-dinner pours', // links to the full bar menu
       title: 'First Pours',
       sections: [
         S('House Cocktails', [

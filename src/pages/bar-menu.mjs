@@ -21,7 +21,7 @@ export default {
   </div>
   <div class="container menus-body">
     ${menuPanel(ctx.menuPages, 'bar', { selected: true, standalone: true })}
-    <div class="menus-foot"><span>Please tell your captain about any allergies. Menus change with the season.</span></div>
+    <div class="menus-foot"><span>Please tell your captain about any allergies. Menus change with the season.</span>${ctx.softOpen?.on ? html`<a class="link-cta link-cta--brass" href="menu">This week’s menu</a>` : ''}</div>
   </div>
 </section>`;
   },
