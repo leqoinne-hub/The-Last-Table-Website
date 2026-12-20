@@ -129,6 +129,11 @@ export function bookButton(ctx, label = `Reserve on ${ctx.site.reservations.prov
 }
 
 // This week's soft-opening hours (content/soft-open.js), shown on Home and the menu page while it's on.
+// Where the full bar menu lives: its own page before launch, the Menus page's Bar tab after.
+export function barMenuHref(ctx) {
+  return ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`;
+}
+
 export function softOpenHours(ctx) {
   const so = ctx.softOpen;
   if (!so?.on) return '';
@@ -151,8 +156,9 @@ export function comingSoon(ctx) {
       ${reservations.url ? html`<p class="hero__book-note">Reservations through ${reservations.provider}</p>` : ''}
       ${softOpenHours(ctx)}
       ${ctx.softOpen?.on
-        ? html`<a class="btn btn--ghost" href="menu">See the menu</a>`
-        : html`<a class="btn btn--ghost" href="${ctx.holding ? 'bar-menu' : `${href('menus')}?tab=bar`}">See the bar menu</a>`}
+        ? html`<a class="btn btn--ghost" href="menu">See the menu</a>
+      <a class="btn btn--ghost" href="${barMenuHref(ctx)}">See the full bar menu</a>`
+        : html`<a class="btn btn--ghost" href="${barMenuHref(ctx)}">See the bar menu</a>`}
     </div>`;
   const waitlist = newsletterForm(ctx, 'hero', { list: 'waitlist', done: "You're on the waitlist. First word comes to you." });
   if (launch.nowOpen || !launch.showDate) {
@@ -263,7 +269,7 @@ function holdingFooter(ctx) {
     <div class="site-footer__rule"><span></span>${bulb(40, site.flicker)}</div>
     <div class="site-footer__legal">
       <span>${site.address.street} · ${site.address.city}</span>
-      <span class="site-footer__legal-links"><a href="${href('waitlist')}"${ctx.page === 'waitlist' ? raw(' aria-current="page"') : ''}>Waitlist</a>${ctx.softOpen?.on ? html`<a href="menu"${ctx.page === 'menu' ? raw(' aria-current="page"') : ''}>Menu</a>` : html`<a href="bar-menu"${ctx.page === 'bar-menu' ? raw(' aria-current="page"') : ''}>Bar menu</a>`}<a href="${mailHref(ctx)}">${site.email}</a><a href="${mailHref(ctx, 'Private events', site.eventsEmail)}">Private events</a><a href="${site.instagram.url}">Instagram</a></span>
+      <span class="site-footer__legal-links"><a href="${href('waitlist')}"${ctx.page === 'waitlist' ? raw(' aria-current="page"') : ''}>Waitlist</a>${ctx.softOpen?.on ? html`<a href="menu"${ctx.page === 'menu' ? raw(' aria-current="page"') : ''}>Menu</a>` : ''}<a href="bar-menu"${ctx.page === 'bar-menu' ? raw(' aria-current="page"') : ''}>Bar menu</a><a href="${mailHref(ctx)}">${site.email}</a><a href="${mailHref(ctx, 'Private events', site.eventsEmail)}">Private events</a><a href="${site.instagram.url}">Instagram</a></span>
       <span>© ${ctx.year} The Last Table · ${site.owner}</span>
     </div>
   </div>

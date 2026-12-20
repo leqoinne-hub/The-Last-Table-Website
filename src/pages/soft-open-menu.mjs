@@ -2,7 +2,7 @@
 // the booking button. Built while content/soft-open.js → on is true; Home and the footer link here.
 import { html } from '../lib/html.mjs';
 import { menuSection } from '../lib/menus.mjs';
-import { bookButton, softOpenHours } from '../lib/components.mjs';
+import { bookButton, softOpenHours, barMenuHref } from '../lib/components.mjs';
 import { softOpen } from '../../content/soft-open.js';
 
 // Splits a group's sections into two columns of about the same height, keeping the reading order
@@ -36,7 +36,7 @@ export default {
     <p class="lede">${softOpen.tagline}</p>
     <div class="soft-open-head">
       ${softOpenHours(ctx)}
-      <div class="soft-open-head__book">${bookButton(ctx, 'Book your reservations')}</div>
+      <div class="soft-open-head__book">${bookButton(ctx, 'Book your reservations')}<a class="btn btn--ghost" href="${barMenuHref(ctx)}">See the full bar menu</a></div>
     </div>
   </div>
   <div class="container menus-body">
@@ -44,6 +44,7 @@ export default {
       <div class="tlt-group-head"><p class="tlt-group-kicker">${g.kicker}</p><h2 class="tlt-group-title tlt-group-title--lg">${g.title}</h2></div>
       <div class="tlt-sections">${columns(g.sections).map((col) => html`<div class="tlt-col">${col.map((s) => menuSection(s, 3))}</div>`)}</div>
       ${g.note ? html`<p class="tlt-section-note soft-open-note">${g.note}</p>` : ''}
+      ${g.more ? html`<p class="soft-open-more"><a class="link-cta link-cta--brass" href="${barMenuHref(ctx)}">${g.more}</a></p>` : ''}
     </div>`)}
     <div class="menus-foot"><span>The menu changes through soft opening. Please tell your captain about any allergies.</span></div>
   </div>
