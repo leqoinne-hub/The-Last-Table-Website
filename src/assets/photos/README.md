@@ -1,11 +1,12 @@
 # Photos
 
-No photography exists yet, so every photo slot on the site shows a labeled placeholder naming the shot it needs.
+Until a slot's photo is here, the site shows a labeled placeholder naming the shot it needs.
 
 To fill a slot, save the photo here under the slot's name and rebuild. The site picks it up on its own.
 
 | File | Where it shows | Shape |
 |---|---|---|
+| `bar-lineup.webp` (+ `bar-lineup-1280.webp` for smaller screens) | Home · behind the top of the page, revealed by the curtain. Published even before launch | 3:2 |
 | `dining-room.webp` | Home · The idea | 4:5 portrait |
 | `private-table.webp` | Home · Private dining | 3:2 |
 | `private-room.webp` | Private Dining | 4:3 |

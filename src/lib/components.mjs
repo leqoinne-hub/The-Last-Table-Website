@@ -269,7 +269,7 @@ function holdingFooter(ctx) {
     <div class="site-footer__rule"><span></span>${bulb(40, site.flicker)}</div>
     <div class="site-footer__legal">
       <span>${site.address.street} · ${site.address.city}</span>
-      <span class="site-footer__legal-links"><a href="${href('waitlist')}"${ctx.page === 'waitlist' ? raw(' aria-current="page"') : ''}>Waitlist</a>${ctx.softOpen?.on ? html`<a href="menu"${ctx.page === 'menu' ? raw(' aria-current="page"') : ''}>Menu</a>` : ''}<a href="bar-menu"${ctx.page === 'bar-menu' ? raw(' aria-current="page"') : ''}>Bar menu</a><a href="${mailHref(ctx)}">${site.email}</a><a href="${mailHref(ctx, 'Private events', site.eventsEmail)}">Private events</a><a href="${site.instagram.url}">Instagram</a></span>
+      <span class="site-footer__legal-links"><a href="${href('waitlist')}"${ctx.page === 'waitlist' ? raw(' aria-current="page"') : ''}>Waitlist</a>${ctx.softOpen?.on ? html`<a href="menu"${ctx.page === 'menu' ? raw(' aria-current="page"') : ''}>Menu</a>` : ''}<a href="bar-menu"${ctx.page === 'bar-menu' ? raw(' aria-current="page"') : ''}>Bar menu</a>${ctx.dayCap?.on ? html`<a href="daycap"${ctx.page === 'daycap' ? raw(' aria-current="page"') : ''}>Happy hour</a>` : ''}<a href="${mailHref(ctx)}">${site.email}</a><a href="${mailHref(ctx, 'Private events', site.eventsEmail)}">Private events</a><a href="${site.instagram.url}">Instagram</a></span>
       <span>© ${ctx.year} The Last Table · ${site.owner}</span>
     </div>
   </div>

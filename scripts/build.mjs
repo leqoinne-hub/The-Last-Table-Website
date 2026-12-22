@@ -20,6 +20,8 @@ import reservations from '../src/pages/reservations.mjs';
 import waitlist from '../src/pages/waitlist.mjs';
 import barMenu from '../src/pages/bar-menu.mjs';
 import softOpenMenu from '../src/pages/soft-open-menu.mjs';
+import dayCapPage from '../src/pages/daycap.mjs';
+import { dayCap } from '../content/daycap.js';
 import { softOpen } from '../content/soft-open.js';
 import privateDining from '../src/pages/private-dining.mjs';
 import liveMusic from '../src/pages/live-music.mjs';
@@ -39,8 +41,8 @@ const SQS = join(ROOT, 'squarespace', 'generated');
 // While content/site.js → launch.holding is on, the public site is the coming-soon page, the waitlist and the bar menu.
 const holding = site.launch.holding && !process.argv.includes('--full');
 const PAGES = holding
-  ? [holdingPage, { ...waitlist, holding: true }, { ...barMenu, holding: true }, ...(softOpen.on ? [{ ...softOpenMenu, holding: true }] : []), holdingMissing]
-  : [home, menus, reservations, waitlist, { ...barMenu, noindex: true }, ...(softOpen.on ? [softOpenMenu] : []), privateDining, liveMusic, ourStory, giftCards, press, careers, contact, faqPage, privacy, terms, notFound];
+  ? [holdingPage, { ...waitlist, holding: true }, { ...barMenu, holding: true }, ...(softOpen.on ? [{ ...softOpenMenu, holding: true }] : []), ...(dayCap.on ? [{ ...dayCapPage, holding: true }] : []), holdingMissing]
+  : [home, menus, reservations, waitlist, { ...barMenu, noindex: true }, ...(softOpen.on ? [softOpenMenu] : []), ...(dayCap.on ? [dayCapPage] : []), privateDining, liveMusic, ourStory, giftCards, press, careers, contact, faqPage, privacy, terms, notFound];
 
 const siteUrl = (process.env.SITE_URL || site.url).replace(/\/+$/, '');
 const todos = new Set();
@@ -98,8 +100,10 @@ const HEAD_SCRIPT = "(function(d){var c=d.documentElement;c.classList.add('js');
 rmSync(OUT, { recursive: true, force: true });
 for (const file of walk(ASSETS)) {
   if (extname(file) === '.md') continue;
-  // Menu PDFs and photos belong to pages that stay unpublished while holding.
-  if (holding && ['downloads', 'photos'].includes(relative(ASSETS, file).split(/[\\/]/)[0])) continue;
+  // Menu PDFs and photos belong to pages that stay unpublished while holding, except the bar photo
+  // (bar-lineup*) behind the top of the home page.
+  const [folder, name] = relative(ASSETS, file).split(/[\\/]/);
+  if (holding && (folder === 'downloads' || (folder === 'photos' && !name.startsWith('bar-lineup')))) continue;
   const dest = join(OUT, 'assets', relative(ASSETS, file));
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(file, dest);
@@ -154,7 +158,7 @@ if (softOpen.on && !softOpenNow.showHours) todo(`Soft-opening hours in content/s
 
 const openAt = Date.parse(site.launch.openAt);
 const base = {
-  site, siteUrl, holding, softOpen: softOpenNow, menuPages, events: eventsSample ? [] : events, faq, roles, photos, photoFiles, downloads, todo,
+  site, siteUrl, holding, softOpen: softOpenNow, dayCap, menuPages, events: eventsSample ? [] : events, faq, roles, photos, photoFiles, photoNames, downloads, todo,
   year: new Date().getFullYear(),
   primarySvg: join(ASSETS, 'vector', 'primary', 'tlt-primary-linen-transparent.svg'),
   // The holding page is always the coming-soon state; ?launch=open has nothing to show there.

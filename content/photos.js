@@ -3,6 +3,8 @@
 // (or .jpg/.png), ideally WebP under 300 KB, then update its alt text here.
 
 export const photos = {
+  // Behind the top of the home page, revealed when the curtain opens. bar-lineup-1280.webp beside it serves smaller screens.
+  'bar-lineup': { ratio: '3 / 2', label: 'Photo · Cocktails along the green marble bar', alt: 'Eight cocktails lined up along The Last Table’s green marble bar' },
   'dining-room': { ratio: '4 / 5', label: 'Photo · Dining room, low light, forest leather', alt: 'The dining room in low light, with forest-green leather banquettes' },
   'private-table': { ratio: '3 / 2', label: 'Photo · Private table set for twelve', alt: 'A long private table set for twelve' },
   'private-room': { ratio: '4 / 3', label: 'Photo · Private room or buyout setup', alt: 'The room set for a private event' },

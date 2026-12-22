@@ -495,6 +495,62 @@ html:not(.js) .countdown { display: none; }
 .hero--holding { min-height: calc(100vh - 96px); min-height: calc(100svh - 96px); }
 .site-footer--holding .site-footer__base { padding-top: 28px; }
 
+/* ---------- Home stage: the bar photo behind the top of the page ---------- */
+/* The photo fills the screen; the logo and "Open now" sit in the dark wall above the glasses, the
+   booking button and the DayCap line on the dark bar front below them. Shading keeps the type clear
+   and fades the photo into the page underneath. */
+
+.stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: clamp(28px, 6vh, 64px) var(--gutter) clamp(24px, 5vh, 52px);
+  text-align: center; background: var(--ink-deep);
+}
+.stage__photo {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 58%;
+}
+.stage::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(14, 12, 9, 0.72) 0%, rgba(14, 12, 9, 0.3) 24%, rgba(14, 12, 9, 0) 40%, rgba(14, 12, 9, 0) 60%, rgba(14, 12, 9, 0.5) 78%, rgba(20, 18, 14, 0.94) 94%, var(--ink) 100%),
+    radial-gradient(ellipse 85% 70% at 50% 52%, rgba(14, 12, 9, 0) 55%, rgba(14, 12, 9, 0.5) 100%);
+}
+.stage__top { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vh, 16px); width: 100%; }
+.stage__mark { width: min(560px, 86vw, 58vh); filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6)); }
+.stage .hero__soon-title { font-size: clamp(30px, min(5vw, 6.4vh), 54px); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
+.stage__bottom { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(440px, 100%); }
+.stage__bottom .btn { width: 100%; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); }
+.stage .hero__book-note { margin: -4px 0 0; color: var(--linen-muted); }
+.stage__daycap {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px;
+  margin-top: 2px; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--linen);
+  text-decoration: none; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+.stage__daycap:hover { color: var(--brass); }
+.stage__daycap-kicker { font-family: var(--sans); font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brass); }
+
+/* The DayCap announcement, in the forest and brass of its printed card. */
+.daycap-band {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: clamp(56px, 9vw, 96px) var(--gutter); text-align: center;
+  background: var(--forest); border-top: 2px solid var(--brass); border-bottom: 2px solid var(--brass);
+}
+.daycap-band .kicker { margin: 0; }
+.daycap-band__title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(46px, 8vw, 84px); line-height: 1; letter-spacing: 0.02em; color: var(--linen); }
+.daycap-band__tag { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 26px); color: var(--linen); }
+.daycap-band__when { margin: 6px 0 0; padding-left: 0.3em; font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--linen); }
+.daycap-band__offer { margin: 0 0 12px; font-size: 14px; line-height: 1.7; letter-spacing: 0.04em; color: var(--linen-muted); }
+.daycap-band__offer span { display: block; }
+.daycap-band .btn { min-width: min(320px, 100%); }
+
+.hero-more { display: flex; justify-content: center; padding: clamp(56px, 8vw, 88px) var(--gutter) clamp(48px, 7vw, 72px); }
+
+/* The DayCap page header. */
+.daycap-head { background: var(--forest); border-bottom: 2px solid var(--brass); }
+.daycap-when { margin: 18px 0 0; padding-left: 0.1em; font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brass); }
+
 /* ---------- Waitlist ---------- */
 
 .waitlist { min-height: calc(100vh - 96px); min-height: calc(100svh - 96px); display: flex; align-items: center; }

@@ -43,6 +43,7 @@ Edit the files in `content/`, then run `npm run build`. Every page and the Squar
 |---|---|
 | Hours, address, phone, email, OpenTable/Toast links, form endpoints, launch time, private-dining spaces, the inKind popup (`inkind`) | `content/site.js` |
 | This week's soft-opening menu at /menu, its dates and hours (shown on the home page and sent to Google; the hours hide themselves once their last date has passed). Set `on: false` to take it down; the home page then links to the bar menu again | `content/soft-open.js` |
+| The DayCap (happy hour at the bar): its menu at /daycap, the home-page section and footer link. Set `on: false` to take it down | `content/daycap.js` |
 | Dinner, bar and brunch menus (also the source for the print menus) | `content/menu-data.js` |
 | Live music calendar | `content/events.js` (past nights hide themselves) |
 | FAQ / house notes | `content/faq.js` |
