@@ -22,14 +22,14 @@ function stage(ctx, file) {
   <div class="stage__bottom">
     ${bookButton(ctx, 'Book your reservations')}
     ${site.reservations.url ? html`<p class="hero__book-note">Reservations through ${site.reservations.provider}</p>` : ''}
-    ${dayCap.on ? html`<a class="stage__daycap" href="daycap"><span class="stage__daycap-kicker">Happy hour</span> ${dayCap.name} · ${dayCap.time} at the bar</a>` : ''}
+    ${dayCap.on ? html`<a class="stage__daycap" href="daycap"><span class="stage__daycap-kicker">Happy hour</span> <span>${dayCap.name} ·</span> <span>${dayCap.days}, ${dayCap.time} at the bar</span></a>` : ''}
   </div>
 </section>
 ${dayCap.on ? html`<section class="daycap-band">
   <p class="kicker">Happy hour · ${dayCap.where}</p>
   <h2 class="daycap-band__title">${dayCap.name}</h2>
   <p class="daycap-band__tag">${dayCap.tagline}</p>
-  <p class="daycap-band__when">${dayCap.time} · At the bar</p>
+  <p class="daycap-band__when">${dayCap.days} · ${dayCap.time} · At the bar</p>
   <p class="daycap-band__offer">${dayCap.summary.map((line) => html`<span>${line}</span>`)}</p>
   <a class="btn btn--outline" href="daycap">See the DayCap menu</a>
 </section>` : ''}

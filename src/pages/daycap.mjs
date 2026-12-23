@@ -11,7 +11,7 @@ export default {
   file: 'daycap.html',
   path: 'daycap',
   title: 'The DayCap · Happy Hour at the Bar · The Last Table · Chicago',
-  description: `The DayCap, happy hour at The Last Table, State & Erie, Chicago: ${dayCap.time} at the bar. $10 classics, $12 signatures, house wine and beer.`,
+  description: `The DayCap, happy hour at The Last Table, State & Erie, Chicago: ${dayCap.days.toLowerCase()}, ${dayCap.time}, at the bar. $10 classics, $12 signatures, house wine and beer.`,
   render(ctx) {
     return html`
 <section class="daycap-head">
@@ -20,7 +20,7 @@ export default {
     <p class="kicker">Happy hour · ${dayCap.where}</p>
     <h1 class="h1">${dayCap.name}</h1>
     <p class="lede">${dayCap.tagline}</p>
-    <p class="daycap-when">${dayCap.time} · At the bar</p>
+    <p class="daycap-when">${dayCap.days} · ${dayCap.time} · At the bar</p>
   </div>
 </section>
 <section class="ground-ink">

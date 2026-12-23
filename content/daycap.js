@@ -7,6 +7,7 @@ export const dayCap = {
   on: true,
   name: 'The DayCap',
   tagline: 'End your day. Begin your evening.',
+  days: 'Every night', // every night the restaurant is open
   time: '5 – 6 PM',
   where: 'Bar only',
   // For the home page: what's on offer, from the sections below, one line each.
