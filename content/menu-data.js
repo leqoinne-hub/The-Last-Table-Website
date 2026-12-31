@@ -51,14 +51,14 @@ export const pages = [
       I('State & Erie', 'gin, chamomile honey, fresh lemon, Crémant de Bourgogne. Floral and bright.', '21'),
       I('Velvet Sidecar', 'Ferrand cognac, dry curaçao, lemon and house burnt maple. Orange peel and a crisp finish.', '22'),
       I('Black Tie Gimlet', 'gin and our celery-lime cordial, made with toasted celery seed and lime peel. Crisp and dry.', '21'),
-      I('Satin & Cinder', 'coconut-washed gin, strawberry-infused Campari, cacao-scented vermouth. Bitter strawberry, restrained cacao, a soft coconut finish.', '22') ]) ],
+      I('Silk Panties', 'coconut-washed gin, strawberry-infused Campari, cacao-scented vermouth. Bitter strawberry, restrained cacao, a soft coconut finish.', '22') ]) ],
     [ S('', [
       I('Encore Margarita', 'reposado tequila and reposado mezcal, Alma Finca orange, house roasted pineapple gomme, lime. Bright with a lightly smoked salt edge.', '21'),
       I('State After Dark', 'blanco tequila and mezcal, grapefruit oleo saccharum, celery-lime cordial and house grapefruit soda. Chilled, bright and airy.', '22'),
       I('One More Song', 'brown-butter-washed Zacapa XO, house coffee liqueur, fresh espresso and roasted chicory. Deep coffee, toasted butter, aged-rum warmth.', '34'),
       I('Green Room', 'Smith & Cross Jamaican rum, white cacao, crème de menthe and house peppermint; clarified with French vanilla ice cream, mascarpone and cream. Clear, minty and lush.', '25'),
       I('Last Flight', 'butter-washed bonded bourbon, roasted sweet corn, burnt maple and aromatic bitters. Orange oil at the finish.', '24') ]) ] ],
-    foot: 'Green Room: milk and egg. One More Song and Last Flight: milk. State After Dark: egg and celery. Satin & Cinder: coconut. Coffee drinks contain caffeine. Tell your captain about allergies.' },
+    foot: 'Green Room: milk and egg. One More Song and Last Flight: milk. State After Dark: egg and celery. Silk Panties: coconut. Coffee drinks contain caffeine. Tell your captain about allergies.' },
 
   { id: 'autumn', menu: 'bar', kicker: 'AUTUMN AT THE LAST TABLE', title: 'The opening seasonal collection', bg: 'forest', columns: [
     [ S('The Season', [

@@ -9,7 +9,9 @@ import { site } from '../../content/site.js';
 // "Open now" sit in the dark above the glasses, the booking button and the DayCap below them. The
 // DayCap's own section and everything else follow underneath.
 function stage(ctx, file) {
-  const { site, dayCap, photos } = ctx;
+  const { site, dayCap, photos, event } = ctx;
+  const live = event?.live;
+  const until = live ? event.date : '';
   const small = file.replace(/(\.\w+)$/, '-1280$1');
   const srcset = ctx.photoNames.includes(small) ? `assets/photos/${small} 1280w, assets/photos/${file} 2400w` : '';
   return html`
@@ -17,14 +19,25 @@ function stage(ctx, file) {
   <img class="stage__photo" src="assets/photos/${file}"${srcset ? html` srcset="${srcset}" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"` : ''} alt="${photos['bar-lineup'].alt}" width="2400" height="1600" fetchpriority="high" decoding="async">
   <div class="stage__top">
     <h1 class="hero__title stage__mark">${primaryMark(ctx.primarySvg, site.flicker)}</h1>
-    <p class="hero__soon-title">Open now</p>
+    ${live
+      ? html`<div class="stage__event" data-until="${until}"><p class="hero__soon-title">${event.name}</p><p class="stage__event-when">${event.when}</p></div>
+    <p class="hero__soon-title" data-after="${until}" hidden>Open now</p>`
+      : html`<p class="hero__soon-title">Open now</p>`}
   </div>
   <div class="stage__bottom">
-    ${bookButton(ctx, 'Book your reservations')}
+    ${live && site.reservations.url
+      ? html`<a class="btn btn--fill" href="${site.reservations.url}" target="_blank" rel="noopener"><span data-until="${until}">${event.cta}</span><span data-after="${until}" hidden>Book your reservations</span></a>`
+      : bookButton(ctx, 'Book your reservations')}
     ${site.reservations.url ? html`<p class="hero__book-note">Reservations through ${site.reservations.provider}</p>` : ''}
     ${dayCap.on ? html`<a class="stage__daycap" href="daycap"><span class="stage__daycap-kicker">Happy hour</span> <span>${dayCap.name} ·</span> <span>${dayCap.days}, ${dayCap.time} at the bar</span></a>` : ''}
   </div>
 </section>
+${live && event.description ? html`<section class="event-band" data-until="${until}">
+  <p class="kicker">Tonight · ${event.name}</p>
+  <p class="event-band__text">${event.description}</p>
+  <p class="event-band__when">${event.when}</p>
+  ${site.reservations.url ? html`<a class="btn btn--fill" href="${site.reservations.url}" target="_blank" rel="noopener">${event.cta}</a>` : ''}
+</section>` : ''}
 ${dayCap.on ? html`<section class="daycap-band">
   <p class="kicker">Happy hour · ${dayCap.where}</p>
   <h2 class="daycap-band__title">${dayCap.name}</h2>

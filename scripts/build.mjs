@@ -22,6 +22,7 @@ import barMenu from '../src/pages/bar-menu.mjs';
 import softOpenMenu from '../src/pages/soft-open-menu.mjs';
 import dayCapPage from '../src/pages/daycap.mjs';
 import { dayCap } from '../content/daycap.js';
+import { event } from '../content/event.js';
 import { softOpen } from '../content/soft-open.js';
 import privateDining from '../src/pages/private-dining.mjs';
 import liveMusic from '../src/pages/live-music.mjs';
@@ -154,11 +155,13 @@ if (legalDraft) todo('Have counsel review the draft Privacy and Terms pages (src
 const chicagoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(Date.now() - 4 * 36e5));
 const hoursUntil = softOpen.hours.flatMap((h) => h.dates).sort().at(-1) || '';
 const softOpenNow = { ...softOpen, hoursUntil, showHours: softOpen.on && hoursUntil >= chicagoToday };
+// Tonight's event shows through its night, the same way (site.js takes it down if not rebuilt).
+const eventNow = { ...event, live: Boolean(event.on && event.date >= chicagoToday) };
 if (softOpen.on && !softOpenNow.showHours) todo(`Soft-opening hours in content/soft-open.js ended ${hoursUntil || '(none set)'}; add this week's to show them again`);
 
 const openAt = Date.parse(site.launch.openAt);
 const base = {
-  site, siteUrl, holding, softOpen: softOpenNow, dayCap, menuPages, events: eventsSample ? [] : events, faq, roles, photos, photoFiles, photoNames, downloads, todo,
+  site, siteUrl, holding, softOpen: softOpenNow, dayCap, event: eventNow, menuPages, events: eventsSample ? [] : events, faq, roles, photos, photoFiles, photoNames, downloads, todo,
   year: new Date().getFullYear(),
   primarySvg: join(ASSETS, 'vector', 'primary', 'tlt-primary-linen-transparent.svg'),
   // The holding page is always the coming-soon state; ?launch=open has nothing to show there.

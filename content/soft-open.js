@@ -8,11 +8,13 @@ const S = (head, items, note) => ({ head, items, note: note || '' });
 
 export const softOpen = {
   on: true,
-  dates: 'December 16 – 19',
-  // `dates` are the calendar days each line covers, for Google's opening hours.
+  // The heading over the hours: "Holiday hours · New Year’s Eve". Without `hoursTitle` it reads "Soft opening hours".
+  hoursTitle: 'Holiday hours',
+  dates: 'New Year’s Eve',
+  // `dates` are the calendar days each line covers, for Google's opening hours. A closing time
+  // earlier than the opening time is the next morning.
   hours: [
-    { days: 'Wednesday – Thursday', time: '5 – 10 PM', opens: '17:00', closes: '22:00', dates: ['2026-12-16', '2026-12-17'] },
-    { days: 'Friday – Saturday', time: '5 – 11 PM', opens: '17:00', closes: '23:00', dates: ['2026-12-18', '2026-12-19'] },
+    { days: 'Thursday, December 31', time: '5 PM – 2 AM', opens: '17:00', closes: '02:00', dates: ['2026-12-31'] },
   ],
   tagline: 'You’re early. We like that.',
   menu: [
