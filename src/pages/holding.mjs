@@ -32,9 +32,10 @@ function stage(ctx, file) {
     ${dayCap.on ? html`<a class="stage__daycap" href="daycap"><span class="stage__daycap-kicker">Happy hour</span> <span>${dayCap.name} ·</span> <span>${dayCap.days}, ${dayCap.time} at the bar</span></a>` : ''}
   </div>
 </section>
-${live && event.description ? html`<section class="event-band" data-until="${until}">
+${live && event.description?.length ? html`<section class="event-band" data-until="${until}">
   <p class="kicker">Tonight · ${event.name}</p>
-  <p class="event-band__text">${event.description}</p>
+  <h2 class="event-band__title">${event.description[0]}</h2>
+  ${event.description.slice(1).map((para) => html`<p class="event-band__text">${para}</p>`)}
   <p class="event-band__when">${event.when}</p>
   ${site.reservations.url ? html`<a class="btn btn--fill" href="${site.reservations.url}" target="_blank" rel="noopener">${event.cta}</a>` : ''}
 </section>` : ''}
