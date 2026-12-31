@@ -28,6 +28,10 @@
   document.querySelectorAll('[data-until]').forEach(function (el) {
     if (el.getAttribute('data-until') && serviceDay.ymd > el.getAttribute('data-until')) el.hidden = true;
   });
+  // What stands in for a dated thing once it's over (tonight's event gives way to "Open now").
+  document.querySelectorAll('[data-after]').forEach(function (el) {
+    if (el.getAttribute('data-after') && serviceDay.ymd > el.getAttribute('data-after')) el.hidden = false;
+  });
 
   // ---------- Opening curtain (home page) ----------
   // The head script shows it (html.curtain-on); CSS runs the whole opening. Here: remember the visit,
